@@ -543,6 +543,85 @@ header{position:sticky;top:0;z-index:40}
  .hero-feat b{font-size:.8rem}
 }
 @media (prefers-reduced-motion:reduce){.hero .h1a,.hero-loc .dot{animation:none}.hero-feat li{transition:none}}
+/* ---- v51: design review fixes ---- */
+/* 11: bölüm ritmi */
+.sec{padding-top:clamp(4rem,11vh,7.5rem);padding-bottom:clamp(4rem,11vh,7.5rem)}
+#surec,#sss{background:color-mix(in srgb,var(--fg) 3.5%,var(--bg))}
+#surec,#sss,#aileler,#ilanlar,#konum{border-top:1px solid var(--line)}
+#motor.eng{background:radial-gradient(46% 56% at 74% 50%,rgba(214,218,226,.20),transparent 70%),radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.05),transparent 60%),#070709;border-top:1px solid #2A2B30;border-bottom:1px solid #2A2B30}
+/* 1: mobil alt çubuk */
+@media (max-width:900px){
+ .fd-bar{background:var(--paper);color:var(--fg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+}
+/* 2 + 9: ilanlar - mobilde sol kenara hizalı kaydırma, geniş ekranda ızgara */
+@media (max-width:599px){
+ .ads-rail{padding-left:5vw;padding-right:5vw;scroll-padding-left:5vw}
+ .ad{scroll-snap-align:start}
+}
+.ads-more[hidden]{display:none!important}
+.ads-more{display:none}
+.ads-more .btn-ghost{background:transparent;font:600 1rem "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.ads-more .btn-ghost:hover{background:var(--accent);color:var(--bg)}
+.ads-shown{color:var(--muted);font-size:.88rem}
+@media (min-width:600px){
+ .ads-nav,.ads-prog{display:none}
+ .ads-rail{overflow:visible;perspective:none;scroll-snap-type:none;margin:0;padding:1.6rem 0 1rem}
+ .ads-track{width:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;transform-style:flat}
+ .ad{flex:none;will-change:auto;transform:none!important;opacity:1!important}
+ .ad.on .ad-in{box-shadow:none}
+ .ads-more{display:flex;flex-direction:column;align-items:center;gap:.7rem;margin-top:1rem}
+}
+@media (min-width:900px){.ads-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 3: sekmeler */
+.fd-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;overflow:visible;border-radius:20px}
+.fd-tabs button{flex:none;min-width:0;padding:.55rem .5rem;font-size:.82rem;text-align:center}
+/* 4: harita koyu tema */
+:root:not([data-theme="light"]) .loc-map iframe{filter:invert(.9) hue-rotate(180deg) grayscale(.3) contrast(.9)}
+/* 5: saatler tek satır */
+.hl li{align-items:baseline}.hl .hl-t,.hl li>span:last-child{white-space:nowrap}.hl li>span:first-child{white-space:nowrap}
+/* 12: adres kartı etiketi */
+.loc-kicker{font:600 .95rem Archivo,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+/* 6: ana sayfa kartları, dar ekran */
+@media (max-width:599px){
+ .hero-feat{grid-template-columns:1fr;gap:.5rem}
+ .hero-feat li{flex-direction:row;align-items:center;gap:.8rem;padding:.7rem .85rem}
+ .hero-feat i{width:36px;height:36px}
+ .hero-feat b{font-size:.92rem}
+ .hero-feat span{display:block;margin-top:.1rem;font-size:.8rem;line-height:1.35}
+}
+/* 7: yüzen WhatsApp düğmesi, dar ekran */
+@media (max-width:600px){
+ .wa-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;justify-content:center}
+ .wa-float span{display:none}
+ .wa-float svg{width:24px;height:24px}
+ body.has-bar .wa-float{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .sec{padding-bottom:calc(clamp(4rem,11vh,7.5rem) + 24px)}
+ .eng-sticky{padding-bottom:calc(3svh + 52px)}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+/* 10: alt bilgi */
+footer{display:block;padding:clamp(2.5rem,6vh,4rem) 5vw calc(3rem + env(safe-area-inset-bottom,0px))}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) minmax(0,1fr);gap:2.5rem}
+.ft-brand p{margin:0;max-width:22rem}
+.ft-brand .flogo{height:96px}
+.ft-col h3{margin:0 0 .8rem;font:700 1rem Archivo,Arial,sans-serif;color:#FFFFFF}
+.ft-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.ft-col a{color:#D8DADF;text-decoration:none;border-bottom:1px solid #3A3B40}
+.ft-col a:hover{color:#FFFFFF;border-bottom-color:#E4E6EA}
+footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
+.ft-note{margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid #2C2D32;color:#9A9CA3;font-size:.88rem}
+@media (max-width:860px){.ft-top{grid-template-columns:1fr;gap:1.8rem}}
+/* 8: açık tema, üst çubuk */
+:root[data-theme="light"] header{background:rgba(244,244,241,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line);color:var(--fg)}
+:root[data-theme="light"] .nav a{color:#3A3D45}
+:root[data-theme="light"] .nav a:hover{color:#000}
+:root[data-theme="light"] .theme-toggle,:root[data-theme="light"] .menu-b{border-color:#C4C6CC;color:#2A2C33}
+:root[data-theme="light"] .theme-toggle:hover,:root[data-theme="light"] .menu-b:hover{border-color:#15161A}
+:root[data-theme="light"] .menu-p:not([hidden]){background:#F4F4F1;border-bottom-color:var(--line);box-shadow:0 24px 40px rgba(0,0,0,.14)}
+:root[data-theme="light"] .menu-p a{color:#2A2C33;border-bottom-color:var(--line)}
+:root[data-theme="light"] .menu-p a:last-child{color:#0B0B0D}
+@media (max-width:1039px){:root[data-theme="light"] .nav a{border-color:#C4C6CC}}
+:root[data-theme="light"] .logo-sm text{fill:#4A4E57}
 </style>
 </head>
 <body>
@@ -584,6 +663,7 @@ header{position:sticky;top:0;z-index:40}
     <div class="ads-nav"><button type="button" id="adsPrev" aria-label="Önceki ilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="adsNext" aria-label="Sonraki ilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="ads-count" id="adsCount" aria-live="polite"></span></div></div>
   <div class="ads-rail" id="adsRail" tabindex="0" aria-label="İlan listesi, sağa sola kaydırın"><ul class="ads-track" id="adsTrack"></ul></div>
   <div class="ads-prog" aria-hidden="true"><i id="adsProg"></i></div>
+  <div class="ads-more" id="adsMoreW" hidden><button type="button" class="btn-ghost" id="adsMore">Daha fazla göster</button><span class="ads-shown" id="adsShown" aria-live="polite"></span></div>
 </section>
 <section class="eng" id="motor" aria-labelledby="eng-h">
   <div class="eng-sticky">
@@ -689,11 +769,11 @@ header{position:sticky;top:0;z-index:40}
   <h2>Bizi haritada bulun</h2>
   <div class="loc-grid">
     <div class="loc-card">
-      <div class="loc-kicker">Değirmenci Motorlu Araçlar / Mercedes-Benz</div>
+      <div class="loc-kicker">Değirmenci Motorlu Araçlar</div>
       <p class="loc-addr">Ostim OSB, 1153. Sk. No:48<br>06374 Yenimahalle / Ankara</p>
       <dl class="loc-meta">
         <div><dt>Puan</dt><dd><span class="star">★</span> 5,0 <small>(14 yorum)</small></dd></div>
-        <div><dt>Çalışma</dt><dd><span id="ostatus" class="open">…</span></dd></div><div class="hours"><dt>Saatler</dt><dd><ul class="hl"><li><span>Pazartesi – Cumartesi</span><span>08:00 – 19:00</span></li><li><span>Pazar</span><span class="closed">Kapalı</span></li></ul></dd></div>
+        <div><dt>Çalışma</dt><dd><span id="ostatus" class="open">…</span></dd></div><div class="hours"><dt>Saatler</dt><dd><ul class="hl"><li><span>Pzt–Cmt</span><span class="hl-t">08:00–19:00</span></li><li><span>Pazar</span><span class="closed hl-t">Kapalı</span></li></ul></dd></div>
         <div><dt>Yetkili</dt><dd>Ahmet Değirmenci</dd></div><div><dt>Telefon</dt><dd><a href="tel:+905366187888">0536 618 78 88</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:ahmetdegirmenciotomotiv@gmail.com">ahmetdegirmenciotomotiv@gmail.com</a></dd></div>
       </dl>
       <div class="loc-actions">
@@ -707,8 +787,19 @@ header{position:sticky;top:0;z-index:40}
 </main>
 
 <footer>
-  <div><img class="flogo" src="assets/logo-footer.png" loading="lazy" alt="Değirmenci Motorlu Araçlar" width="428" height="340">Mercedes-Benz araçlar için yedek parça, motor ve motor parçaları.</div>
-  <div>Bağımsız yedek parça satıcısıdır; Mercedes-Benz AG ile bağlantısı yoktur.</div>
+  <div class="ft-top">
+    <div class="ft-brand"><img class="flogo" src="assets/logo-footer.png" loading="lazy" alt="Değirmenci Motorlu Araçlar" width="428" height="340"><p>Mercedes-Benz araçlar için yedek parça, motor ve motor parçaları.</p></div>
+    <div class="ft-col"><h3>İletişim</h3><ul>
+      <li><a href="tel:+905366187888">0536 618 78 88</a></li>
+      <li><a id="wa5" href="#" target="_blank" rel="noopener">WhatsApp ile yazın</a></li>
+      <li>Ostim OSB, 1153. Sk. No:48, 06374 Yenimahalle/Ankara</li>
+      <li>Pzt–Cmt 08:00–19:00</li>
+    </ul></div>
+    <nav class="ft-col" aria-label="Alt bağlantılar"><h3>Bağlantılar</h3><ul>
+      <li><a href="#ilanlar">İlanlar</a></li><li><a href="#aileler">Motor kodları</a></li><li><a href="#sss">Sık sorulan sorular</a></li><li><a href="#konum">Konum</a></li>
+    </ul></nav>
+  </div>
+  <p class="ft-note">Bağımsız yedek parça satıcısıdır; Mercedes-Benz AG ile bağlantısı yoktur.</p>
 </footer>
 
 <script>(function(){
@@ -982,7 +1073,7 @@ var WA_NUMBER = "905366187888";
 <script>
 (function(){
   var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Merhaba, Mercedes’im için parça arıyorum.");
-  ["waf", "wa2", "wa3", "wa4"].forEach(function(id){ var a = document.getElementById(id); if (a) a.href = url; });
+  ["waf", "wa2", "wa3", "wa4", "wa5"].forEach(function(id){ var a = document.getElementById(id); if (a) a.href = url; });
 })();
 </script>
 <script>
@@ -1087,7 +1178,8 @@ var WA_NUMBER = "905366187888";
   if (!rail || !track) return;
   var chipsEl = document.querySelector(".chips"), prev = document.getElementById("adsPrev"), next = document.getElementById("adsNext");
   var cnt = document.getElementById("adsCount"), prog = document.getElementById("adsProg"), all = document.getElementById("adsAll");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)"), cur = "Tümü", cards = [], bi = 0, tick = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)"), gm = window.matchMedia("(min-width:600px)"), PAGE = 9, shown = PAGE, cur = "Tümü", cards = [], bi = 0, tick = false;
+  var moreW = document.getElementById("adsMoreW"), moreB = document.getElementById("adsMore"), shownEl = document.getElementById("adsShown");
   var ICON = '<svg viewBox="0 0 140 90" fill="none" stroke="#C9CCD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="28" width="96" height="44" rx="8"/><rect x="34" y="14" width="72" height="14" rx="5"/><circle cx="46" cy="50" r="9"/><circle cx="70" cy="50" r="9"/><circle cx="94" cy="50" r="9"/><path d="M22 60H8M118 60h14"/><circle cx="8" cy="60" r="3"/><circle cx="132" cy="60" r="3"/></svg>';
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function wa(l){
@@ -1099,7 +1191,7 @@ var WA_NUMBER = "905366187888";
   chipsEl.innerHTML = cats.map(function(c){ return '<button type="button" class="chip" aria-pressed="' + (c === cur) + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
   chipsEl.addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
-    cur = b.getAttribute("data-c");
+    cur = b.getAttribute("data-c"); shown = PAGE;
     [].forEach.call(chipsEl.children, function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     render();
   });
@@ -1112,7 +1204,10 @@ var WA_NUMBER = "905366187888";
       '<a class="p" href="' + esc(wa(l)) + '" target="_blank" rel="noopener">WhatsApp’tan sor</a></div></div><span class="ad-sheen"></span></article></li>';
   }
   function render(){
-    var list = LISTINGS.filter(function(l){ return cur === "Tümü" || l.cat === cur; });
+    var full = LISTINGS.filter(function(l){ return cur === "Tümü" || l.cat === cur; });
+    var grid = gm.matches, list = grid ? full.slice(0, shown) : full;
+    if (grid) { rail.removeAttribute("tabindex"); rail.setAttribute("aria-label", "İlan listesi"); } else { rail.setAttribute("tabindex", "0"); rail.setAttribute("aria-label", "İlan listesi, sağa sola kaydırın"); }
+    if (moreW) { moreW.hidden = !(grid && full.length > shown); if (shownEl) shownEl.textContent = shown >= full.length ? "" : list.length + " / " + full.length + " ilan gösteriliyor"; }
     track.innerHTML = list.map(cardHTML).join("");
     cards = [].slice.call(track.children);
     [].forEach.call(track.querySelectorAll(".ad-img img"), function(im){ im.addEventListener("error", function(){ im.insertAdjacentHTML("afterend", ICON); im.remove(); }, { once: true }); });
@@ -1124,6 +1219,10 @@ var WA_NUMBER = "905366187888";
   }
   function frame(){
     tick = false;
+    if (gm.matches) {
+      cards.forEach(function(c){ c.style.transform = ""; c.style.opacity = ""; c.classList.remove("on"); });
+      return;
+    }
     var mid = rail.scrollLeft + rail.clientWidth / 2, best = 0, bd = 1e9;
     cards.forEach(function(c, i){
       var d = (track.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - mid) / c.offsetWidth, a = Math.abs(d);
@@ -1139,8 +1238,9 @@ var WA_NUMBER = "905366187888";
     prev.disabled = best <= 0; next.disabled = best >= cards.length - 1;
   }
   function goTo(i){
+    if (gm.matches) return;
     i = Math.max(0, Math.min(cards.length - 1, i)); var c = cards[i]; if (!c) return;
-    rail.scrollTo({ left: track.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - rail.clientWidth / 2, behavior: "smooth" });
+    rail.scrollTo({ left: c.offsetLeft, behavior: reduce.matches ? "auto" : "smooth" });
   }
   rail.addEventListener("scroll", function(){ if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
   window.addEventListener("resize", frame);
@@ -1150,6 +1250,9 @@ var WA_NUMBER = "905366187888";
     if (e.key === "ArrowRight") { e.preventDefault(); goTo(bi + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); goTo(bi - 1); }
   });
+  if (moreB) moreB.addEventListener("click", function(){ shown += PAGE; render(); });
+  var gmChange = function(){ shown = PAGE; render(); };
+  if (gm.addEventListener) gm.addEventListener("change", gmChange); else if (gm.addListener) gm.addListener(gmChange);
   render();
 })();
 </script>
