@@ -665,6 +665,16 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
  .chips .chip{flex:none}
 }
 @media (prefers-reduced-motion:reduce){.ads-seg-ind{transition:none}}
+
+/* ---- v63: mobil performans (kart başına GPU katmanı, 3D, bulanıklık ve tarama animasyonu kapalı) ---- */
+@media (max-width:599px){
+ .ads-rail{perspective:none}
+ .ads-track{transform-style:flat}
+ .ad{will-change:auto;transition:transform .2s ease-out,opacity .2s ease-out}
+ .ad-tag{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,12,14,.85)}
+ .ad-img::after,.ad-sheen{display:none}
+}
+@media (pointer:coarse){.ad-sheen{display:none}.eng-tag,.eng-cue,.eng-drag{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -912,7 +922,7 @@ function boot(buf){
 if(!window.THREE)return;
 var T=window.THREE,r;
 try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
-r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+r.setPixelRatio(Math.min(window.devicePixelRatio||1,window.matchMedia("(pointer:coarse)").matches?1.25:2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
 var scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);
 var c=document.createElement('canvas');c.width=512;c.height=256;var g=c.getContext('2d');
 var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2C2E33');gr.addColorStop(.5,'#0C0C0E');gr.addColorStop(1,'#1A1B1E');g.fillStyle=gr;g.fillRect(0,0,512,256);
@@ -1315,13 +1325,10 @@ var WA_NUMBER = "905366187888";
     var grid = gm.matches;
     rail.setAttribute("aria-label", grid ? "İlan listesi, sayfalar halinde. Sayfa değiştirmek için sağ ve sol ok tuşları" : "İlan listesi, sağa sola kaydırın");
     prev.setAttribute("aria-label", grid ? "Önceki sayfa" : "Önceki ilan"); next.setAttribute("aria-label", grid ? "Sonraki sayfa" : "Sonraki ilan");
-    track.innerHTML = list.map(cardHTML).join("");
+    mobList = list; tilted = [];
+    track.innerHTML = (grid ? list : list.slice(0, MOB_STEP)).map(cardHTML).join("");
     cards = [].slice.call(track.children);
-    [].forEach.call(track.querySelectorAll(".ad-img img"), function(im){ im.addEventListener("error", function(){ im.insertAdjacentHTML("afterend", ICON); im.remove(); }, { once: true }); });
-    cards.forEach(function(c){
-      var inn = c.firstChild;
-      inn.addEventListener("pointermove", function(e){ var r = inn.getBoundingClientRect(); inn.style.setProperty("--mx", (e.clientX - r.left) + "px"); inn.style.setProperty("--my", (e.clientY - r.top) + "px"); });
-    });
+    wire(cards);
     rail.scrollLeft = 0;
     if (grid) {
       per = perPage(); pages = Math.max(1, Math.ceil(cards.length / per));
@@ -1329,6 +1336,22 @@ var WA_NUMBER = "905366187888";
     } else {
       track.style.removeProperty("--p"); cards.forEach(function(c){ c.removeAttribute("inert"); }); frame();
     }
+  }
+  // Mobilde kartlar 20'ser eklenir (500+ kart birden telefonu donduruyordu)
+  var MOB_STEP = 20, mobList = [], tilted = [], fine = window.matchMedia("(hover:hover) and (pointer:fine)");
+  function wire(list){
+    list.forEach(function(c){
+      var im = c.querySelector(".ad-img img");
+      if (im) im.addEventListener("error", function(){ im.insertAdjacentHTML("afterend", ICON); im.remove(); }, { once: true });
+      if (!fine.matches) return;
+      var inn = c.firstChild;
+      inn.addEventListener("pointermove", function(e){ var r = inn.getBoundingClientRect(); inn.style.setProperty("--mx", (e.clientX - r.left) + "px"); inn.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+    });
+  }
+  function appendMore(){
+    var from = cards.length; if (from >= mobList.length) return;
+    track.insertAdjacentHTML("beforeend", mobList.slice(from, from + MOB_STEP).map(cardHTML).join(""));
+    var added = [].slice.call(track.children, from); cards = cards.concat(added); wire(added);
   }
   // >=600px: sayfali slider
   function show(anim){
@@ -1352,19 +1375,24 @@ var WA_NUMBER = "905366187888";
   function frame(){
     tick = false;
     if (gm.matches) return;
-    var mid = rail.scrollLeft + rail.clientWidth / 2, best = 0, bd = 1e9;
-    cards.forEach(function(c, i){
-      var d = (track.offsetLeft + c.offsetLeft + c.offsetWidth / 2 - mid) / c.offsetWidth, a = Math.abs(d);
-      if (a < bd) { bd = a; best = i; }
-      if (reduce.matches) { c.style.transform = ""; c.style.opacity = ""; return; }
-      c.style.transform = "rotateY(" + (-d * 16) + "deg) scale(" + (1 - Math.min(a, 1.6) * 0.07) + ") translateZ(" + (-Math.min(a, 2) * 40) + "px)";
-      c.style.opacity = String(1 - Math.min(a, 2) * 0.28);
-    });
+    if (!cards.length) { cnt.textContent = "0 / 0"; return; }
+    var c0 = cards[0], w = c0.offsetWidth || 1, step = cards[1] ? cards[1].offsetLeft - c0.offsetLeft : w;
+    var mid = rail.scrollLeft + rail.clientWidth / 2, base = track.offsetLeft + c0.offsetLeft + w / 2;
+    var pos = (mid - base) / step, best = Math.max(0, Math.min(cards.length - 1, Math.round(pos)));
+    tilted.forEach(function(c){ c.style.transform = ""; c.style.opacity = ""; c.classList.remove("on"); });
+    tilted = [];
+    for (var i = Math.max(0, best - 2); i <= Math.min(cards.length - 1, best + 2); i++) {
+      var c = cards[i], a = Math.min(Math.abs(i - pos), 2);
+      if (!reduce.matches) { c.style.transform = "scale(" + (1 - a * 0.06) + ")"; c.style.opacity = String(1 - a * 0.3); }
+      tilted.push(c);
+    }
+    cards[best].classList.add("on");
     bi = best;
-    cards.forEach(function(c, i){ c.classList.toggle("on", i === best); });
-    cnt.textContent = cards.length ? (best + 1) + " / " + cards.length : "0 / 0";
-    var max = rail.scrollWidth - rail.clientWidth; prog.style.width = (max > 0 ? rail.scrollLeft / max * 100 : 100) + "%";
-    prev.disabled = best <= 0; next.disabled = best >= cards.length - 1;
+    if (best >= cards.length - 4) appendMore();
+    var total = mobList.length || cards.length;
+    cnt.textContent = (best + 1) + " / " + total;
+    prog.style.width = (total > 1 ? best / (total - 1) * 100 : 100) + "%";
+    prev.disabled = best <= 0; next.disabled = best >= total - 1;
   }
   function goTo(i){
     if (gm.matches) return;
