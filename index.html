@@ -675,6 +675,17 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
  .ad-img::after,.ad-sheen{display:none}
 }
 @media (pointer:coarse){.ad-sheen{display:none}.eng-tag,.eng-cue,.eng-drag{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ---- v64: dokunmatik cihazlarda sürekli boyama yapan animasyonlar kapalı ---- */
+@media (pointer:coarse){
+ .hero .h1a{animation:none;background-position:30% 0}
+ .hero-loc .dot{animation:none}
+ .hero-loc{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .sv-arrow{animation:none}
+ .eng-ar .on .ring{animation:none;opacity:.6}
+ .eng-cue i{animation:none}
+ .ad-img::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -921,14 +932,15 @@ if(!cv||!sec)return;
 function boot(buf){
 if(!window.THREE)return;
 var T=window.THREE,r;
-try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){return;}
+var COARSE=window.matchMedia('(pointer:coarse)').matches;
+try{r=new T.WebGLRenderer({canvas:cv,antialias:!COARSE,alpha:true,powerPreference:COARSE?'low-power':'default'});}catch(e){return;}
 r.setPixelRatio(Math.min(window.devicePixelRatio||1,window.matchMedia("(pointer:coarse)").matches?1.25:2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
 var scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);
 var c=document.createElement('canvas');c.width=512;c.height=256;var g=c.getContext('2d');
 var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2C2E33');gr.addColorStop(.5,'#0C0C0E');gr.addColorStop(1,'#1A1B1E');g.fillStyle=gr;g.fillRect(0,0,512,256);
 [[30,40,170,60,'#F4F7FF'],[290,30,130,50,'#DFE6F5'],[190,120,90,30,'#ffffff'],[420,100,70,80,'#C9CCD2'],[100,150,60,50,'#E8EEFC']].forEach(function(b){g.fillStyle=b[4];g.fillRect(b[0],b[1],b[2],b[3]);});
 var tex=new T.CanvasTexture(c);tex.mapping=T.EquirectangularReflectionMapping;tex.encoding=T.sRGBEncoding;
-try{scene.environment=new T.PMREMGenerator(r).fromEquirectangular(tex).texture;}catch(e){}
+if(!COARSE){try{scene.environment=new T.PMREMGenerator(r).fromEquirectangular(tex).texture;}catch(e){}}
 var key=new T.DirectionalLight(0xffffff,1.2);key.position.set(4,7,5);scene.add(key);
 var rim=new T.DirectionalLight(0xcfd4de,1.4);rim.position.set(-6,2,-4);scene.add(rim);
 scene.add(new T.AmbientLight(0xffffff,.25));
@@ -982,7 +994,7 @@ cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',end
 sec.classList.add('gl');size();
 if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else window.addEventListener('resize',size);
 window.__eng3d={update:update};
-window.dispatchEvent(new Event('scroll'));
+if(window.__engForce)window.__engForce();else window.dispatchEvent(new Event('scroll'));
 }
 var started=false;
 function load(){
@@ -994,7 +1006,7 @@ function load(){
   document.head.appendChild(s);
 }
 if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:'150% 0px'});
+  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load();}},{rootMargin:(window.matchMedia('(pointer:coarse)').matches?'40% 0px':'150% 0px')});
   io.observe(sec);
 }else load();
 })();
@@ -1012,20 +1024,27 @@ var WA_NUMBER = "905366187888";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var GAP = 50, ticking = false;
 
+  var lastE = -1, lastIdx = -1;
+  window.__engForce = function(){ lastE = -1; lastIdx = -1; render(); };
   function render(){
     ticking = false;
+    var rc = sec.getBoundingClientRect();
+    if (lastE >= 0 && (rc.bottom < -50 || rc.top > window.innerHeight + 50)) return;  // ekranda değilken 3D'yi yeniden çizme
     var e = 1, idx = 4;
     sec.classList.toggle("static", reduce.matches);
     if (!reduce.matches) {
       var span = sec.offsetHeight - window.innerHeight;
-      var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span));
+      var p = Math.min(1, Math.max(0, -rc.top / span));
       e = Math.min(1, Math.max(0, (p - 0.06) / 0.88));
       idx = Math.min(4, Math.floor(e * 5));
     }
+    if (Math.abs(e - lastE) < 0.002 && idx === lastIdx) return;
     layers.forEach(function(g, i){
       g.style.transform = "translateY(" + (e * GAP * i) + "px)";
       g.classList.toggle("on", !reduce.matches && i === idx);
     });
+    if (Math.abs(e - lastE) < 0.002 && idx === lastIdx) return;
+    lastE = e; lastIdx = idx;
     items.forEach(function(li, i){ li.classList.toggle("on", i === idx); });
     guides.style.opacity = e; meter.style.width = (e * 100) + "%"; ui(e, idx); sec.classList.toggle("started", e > 0.04); if (window.__eng3d) window.__eng3d.update(e, idx, reduce.matches);
   }
@@ -1299,7 +1318,7 @@ var WA_NUMBER = "905366187888";
   [segM, segP].forEach(function(b, i){ b.addEventListener("keydown", function(e){ if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); var o = i ? segM : segP; o.focus(); o.click(); } }); });
   var qt = 0;
   qEl.addEventListener("input", function(){ clearTimeout(qt); qt = setTimeout(function(){ query = qEl.value.trim(); buildChips(); render(0, true); }, 160); });
-  loadParts().then(function(p){ document.getElementById("adsNP").textContent = p.length; }).catch(function(){});
+  (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(function(){ loadParts().then(function(p){ document.getElementById("adsNP").textContent = p.length; }).catch(function(){}); });
   buildChips();
   chipsEl.addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
