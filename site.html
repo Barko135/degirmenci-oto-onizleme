@@ -707,6 +707,14 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
 :root:not([data-theme="light"]) .hero{background:radial-gradient(60% 60% at 22% 30%,rgba(210,214,222,.13),transparent 70%),var(--bg)}
 :root:not([data-theme="light"]) .ad-img{background:radial-gradient(80% 80% at 50% 40%,#2E3036,#18191D)}
 :root:not([data-theme="light"]) .sec:nth-of-type(even){background:#1B1D21}
+
+/* ---- v67: alt bilgi telif ve imza ---- */
+.ft-bottom{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid #2C2D32}
+.ft-bottom .ft-note{margin:0;padding:0;border:0;flex:1 1 100%}
+.ft-copy,.ft-credit{margin:0;color:#8C8F96;font-size:.85rem}
+.ft-credit b{color:#C9CCD2;font-weight:600;letter-spacing:.02em}
+:root[data-theme="light"] .ft-bottom{border-top-color:var(--line)}
+@media (max-width:600px){.ft-bottom{flex-direction:column;gap:.35rem}}
 </style>
 </head>
 <body>
@@ -879,7 +887,12 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
       <li><a href="#ilanlar">İlanlar</a></li><li><a href="#aileler">Motor kodları</a></li><li><a href="#sss">Sık sorulan sorular</a></li><li><a href="#konum">Konum</a></li>
     </ul></nav>
   </div>
-  <p class="ft-note">Bağımsız yedek parça satıcısıdır; Mercedes-Benz AG ile bağlantısı yoktur.</p>
+  <div class="ft-bottom">
+    <p class="ft-note">Bağımsız yedek parça satıcısıdır; Mercedes-Benz AG ile bağlantısı yoktur.</p>
+    <p class="ft-copy">© <span id="ftYear">2026</span> Değirmenci Motorlu Araçlar. Tüm hakları saklıdır.</p>
+    <p class="ft-credit">Tasarım ve geliştirme: <b>Özsaraç Teknoloji</b></p>
+  </div>
+  <script>(function(){var y=document.getElementById("ftYear");if(y)y.textContent=new Date().getFullYear();})();</script>
 </footer>
 
 <script>(function(){
@@ -1020,7 +1033,7 @@ if(window.__engForce)window.__engForce();else window.dispatchEvent(new Event('sc
 var started=false;
 function load(){
   if(started)return;started=true;
-  var model=fetch('assets/engine.bin?v=1e52cb7').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
+  var model=fetch('assets/engine.bin?v=41ef9db').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
   var s=document.createElement('script');
   s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   s.onload=function(){model.then(boot);};
@@ -1311,7 +1324,7 @@ var WA_NUMBER = "905366187888";
   function expand(p){ return { cat: p.c, t: p.t, code: p.k, pno: p.p, fit: p.f, cond: p.d, price: p.r + " ₺", no: p.n, url: PREFIX + p.u + "-" + p.n + "/detay", img: img6(p.n, p.s), part: true }; }
   function loadParts(){
     if (PARTS) return Promise.resolve(PARTS);
-    return fetch("assets/parcalar.json?v=1e52cb7").then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    return fetch("assets/parcalar.json?v=41ef9db").then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(a){ PARTS = a.map(expand); return PARTS; });
   }
   function norm(s){ return String(s || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[\s.\-_,/()]/g, ""); }
