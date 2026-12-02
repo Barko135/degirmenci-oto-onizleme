@@ -326,62 +326,7 @@ footer strong{color:#FFFFFF}
 .fd-quick .chip{padding:.35rem .75rem;font-size:.8rem}
 .fd-two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 @media (max-width:900px){.fd-ask{max-height:none;overflow:visible}}
-.pw-head{margin-bottom:2.6rem}
 .pw-kicker{display:inline-block;margin-bottom:.9rem;font:700 .74rem Archivo,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-.pw-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3.5rem;align-items:start}
-.pw-stage{position:sticky;top:5rem;height:min(68svh,460px);border-radius:24px;overflow:hidden;border:1px solid transparent;background:radial-gradient(75% 60% at 50% 0%,#26282d,#0b0b0d 75%) padding-box,linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 45%,rgba(255,255,255,.35)) border-box;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.pw-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent)}
-.pw-scene{position:absolute;inset:0;display:grid;place-items:center;padding:1.4rem;opacity:0;transform:scale(.96);transition:opacity .55s,transform .55s;pointer-events:none}
-.pw-scene.on{opacity:1;transform:none}
-.pw-sample{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:.2rem .7rem;border-radius:999px;background:rgba(12,12,14,.7);border:1px solid rgba(255,255,255,.15);font:500 .72rem Archivo,Arial,sans-serif;color:#9A9CA3}
-.pw-card{width:min(100%,430px);padding:1.3rem 1.3rem 1.1rem;border-radius:16px;background:linear-gradient(160deg,#1F2025,#141417);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.pw-cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;font:700 .72rem Archivo,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#A3A5AB}
-.pw-cardhead i{width:34px;height:22px;border-radius:5px;background:linear-gradient(135deg,#E4E6EA,#7E8189)}
-.pw-lbl{margin-bottom:.6rem;color:#8C8E95;font-size:.8rem}
-.pw-vin{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px}
-.pw-vin span{aspect-ratio:1/1.35;display:grid;place-items:center;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:#0E0E10;color:#6E7077;font:700 .85rem Archivo,Arial,sans-serif;animation:cell 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.1s)}
-.pw-vin span.k{color:#fff}
-@keyframes cell{0%,60%,100%{background:#0E0E10;border-color:rgba(255,255,255,.14);color:inherit}20%,32%{background:#E4E6EA;border-color:#fff;color:#0B0B0D}}
-.pw-cap{margin-top:.8rem;text-align:right;color:#8C8E95;font-size:.78rem}
-.pw-flow{display:flex;align-items:center;gap:.4rem;width:100%;max-width:470px}
-.pw-node{flex:1 1 0;min-width:0;padding:.9rem .5rem;text-align:center;border-radius:14px;background:linear-gradient(160deg,#1F2025,#141417);border:1px solid rgba(255,255,255,.14)}
-.pw-node b{display:block;color:#F2F2F3;font:700 .95rem Archivo,Arial,sans-serif}
-.pw-node small{display:block;margin-top:.25rem;color:#8C8E95;font-size:.74rem;overflow-wrap:anywhere}
-.pw-node.hi{border-color:#E4E6EA;box-shadow:0 0 30px -8px rgba(228,230,234,.5)}
-.pw-arrow{flex:0 0 28px;height:2px;background:repeating-linear-gradient(90deg,#C9CCD2 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flow 1s linear infinite}
-@keyframes flow{to{background-position:24px 0}}
-.pw-chat{display:grid;gap:.8rem;width:min(100%,390px)}
-.pw-b{padding:.8rem 1rem;border-radius:16px;font-size:.92rem;line-height:1.45;color:#EDEDEF;max-width:88%}
-.pw-b small{display:block;margin-top:.3rem;color:#9A9CA3;font-size:.76rem}
-.pw-b.me{justify-self:end;background:#2A2C31;border-bottom-right-radius:4px}
-.pw-b.you{position:relative;background:linear-gradient(145deg,#E4E6EA,#B4B7BE);color:#0B0B0D;border-bottom-left-radius:4px}
-.pw-b.you b{display:block;margin-bottom:.15rem;font:700 .78rem Archivo,Arial,sans-serif;letter-spacing:.05em}
-.pw-skel{display:grid;gap:.35rem;margin-top:.6rem}.pw-skel i{display:block;height:8px;border-radius:4px;background:rgba(11,11,13,.2)}.pw-skel i:last-child{width:60%}
-.pw-ok{display:flex;justify-content:flex-end;margin-top:.3rem;color:#2D6A3A}.pw-ok svg{width:14px;height:14px;margin-left:-6px}
-.pw-scene.on .pw-b{animation:pop .5s ease both}.pw-scene.on .pw-b.you{animation-delay:.5s}
-@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
-.pw-list{position:relative;list-style:none;margin:0;padding:0 0 0 2.4rem}
-.pw-list::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--line);border-radius:2px}
-.pw-fill{position:absolute;left:11px;top:14px;width:2px;height:0;background:linear-gradient(180deg,#fff,var(--accent));border-radius:2px;transition:height .5s}
-.pw-step{position:relative;display:flex;gap:1.2rem;min-height:36svh;padding:.6rem 0 2rem;opacity:.42;transition:opacity .4s;cursor:pointer;outline-offset:6px}
-.pw-step::before{content:"";position:absolute;left:-2.4rem;top:.7rem;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
-.pw-step.done::before{border-color:var(--accent);background:var(--accent)}
-.pw-step.on{opacity:1}.pw-step.on::before{border-color:#fff;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
-.pw-n{flex:none;font:800 3rem/1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em;background:linear-gradient(180deg,var(--fg),var(--muted));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.pw-step h3{margin:.2rem 0 .5rem;font:700 1.35rem/1.2 Archivo,Arial,sans-serif}
-.pw-step p{margin:0 0 .9rem;color:var(--muted);max-width:26rem}
-.pw-tag{display:inline-block;padding:.25rem .75rem;border-radius:999px;border:1px solid var(--line);font:600 .74rem Archivo,Arial,sans-serif;color:var(--muted)}
-.pw-cta{margin-top:.5rem;padding-left:2.4rem}
-:root[data-theme="light"] .pw-step.on::before{border-color:#15161A;background:#15161A;box-shadow:0 0 0 6px rgba(0,0,0,.08)}
-:root[data-theme="light"] .pw-fill{background:linear-gradient(180deg,#15161A,var(--accent))}
-@media (max-width:900px){
-  .pw-grid{grid-template-columns:1fr;gap:1.2rem}
-  .pw-stage{top:.6rem;z-index:3;height:34svh}
-  .pw-step{min-height:24svh;padding-bottom:1.2rem}
-  .pw-n{font-size:2rem}.pw-step h3{font-size:1.15rem}
-  .pw-vin span{font-size:.6rem}.pw-card{padding:.9rem}.pw-cardhead{margin-bottom:.6rem}
-}
-@media (prefers-reduced-motion:reduce){.pw-vin span,.pw-arrow,.pw-scene.on .pw-b{animation:none}.pw-scene{transition:none}}
 
 /* ---- v32: marka, hero, mobil panel ---- */
 .brand{display:block;flex:none;min-width:0}
@@ -483,9 +428,7 @@ header{position:sticky;top:0;z-index:40}
 
 /* ---- v42: süreç başlığı mobil ---- */
 @media (max-width:900px){
-  .pw-head h2{font-size:1.3rem;line-height:1.2;margin-bottom:.4rem}
   .pw-kicker{font-size:.68rem}
-  .pw-head{margin-bottom:.8rem}
 }
 
 /* ---- v50: premium hero ---- */
@@ -636,6 +579,92 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
  .ads-track{transition:none}
  .ad.ad-enter{animation:none}
 }
+
+/* ---- v60: süreç bölümü (ortak görseller) ---- */
+.sv-head{max-width:46rem;margin-bottom:2.4rem}.sv-head h2{margin-bottom:.6rem}
+.sv-lead{margin:0;color:var(--muted);font-size:1.05rem}
+.sv{position:relative;border-radius:16px;background:radial-gradient(80% 70% at 50% 0%,#26282d,#0f0f11 80%);border:1px solid rgba(255,255,255,.1);padding:1.1rem;color:#EDEDEF;overflow:hidden}
+.sv-cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;font:700 .66rem Archivo,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#A3A5AB}
+.sv-cardhead i{width:28px;height:18px;border-radius:4px;background:linear-gradient(135deg,#E4E6EA,#7E8189)}
+.sv-lbl{margin-bottom:.45rem;color:#8C8E95;font-size:.74rem}
+.sv-cells{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px}
+.sv-cells span{aspect-ratio:1/1.4;display:grid;place-items:center;border-radius:3px;border:1px solid rgba(255,255,255,.14);background:#0E0E10;color:#6E7077;font:700 .62rem Archivo,Arial,sans-serif;transition:background .3s,color .3s,border-color .3s;transition-delay:calc(var(--i)*45ms)}
+.sv-cells span.k{color:#fff}
+.in .sv-cells span,.st-p.on .sv-cells span{background:#E4E6EA;border-color:#fff;color:#0B0B0D}
+.sv-cap{margin-top:.5rem;text-align:right;color:#8C8E95;font-size:.72rem}
+.sv-flow{display:flex;align-items:center;gap:.35rem}
+.sv-node{position:relative;flex:1 1 0;min-width:0;padding:.7rem .4rem;text-align:center;border-radius:12px;background:linear-gradient(160deg,#1F2025,#141417);border:1px solid rgba(255,255,255,.14)}
+.sv-node small{display:block;color:#8C8E95;font-size:.68rem}.sv-node b{display:block;margin-top:.15rem;font:700 .9rem Archivo,Arial,sans-serif;color:#F2F2F3}
+.sv-node.hi{border-color:#E4E6EA;box-shadow:0 0 26px -8px rgba(228,230,234,.55)}
+.sv-node svg{position:absolute;top:-8px;right:-8px;width:20px;height:20px;padding:3px;border-radius:50%;background:#6FCB7A;color:#0B0B0D}
+.sv-arrow{flex:0 0 18px;height:2px;background:repeating-linear-gradient(90deg,#C9CCD2 0 5px,transparent 5px 9px);background-size:18px 2px;animation:svflow 1s linear infinite}
+@keyframes svflow{to{background-position:18px 0}}
+.sv-chat{display:grid;gap:.55rem}
+.sv-b{max-width:88%;padding:.6rem .8rem;border-radius:14px;font-size:.82rem;line-height:1.4}
+.sv-b.me{justify-self:end;background:#2A2C31;border-bottom-right-radius:4px}
+.sv-b.you{background:linear-gradient(145deg,#E4E6EA,#B4B7BE);color:#0B0B0D;border-bottom-left-radius:4px}
+.sv-b.you b{display:block;font:700 .7rem Archivo,Arial,sans-serif;letter-spacing:.05em;margin-bottom:.1rem}
+.sv-ok{display:flex;justify-content:flex-end;color:#2D6A3A}.sv-ok svg{width:13px;height:13px;margin-left:-6px}
+.sw-n{display:inline-block;font:800 2.2rem/1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em;background:linear-gradient(180deg,var(--fg),var(--muted));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.sv-cta{margin-top:2.2rem}
+@media (prefers-reduced-motion:reduce){.sv-arrow{animation:none}.sv-cells span{transition:none}}
+
+/* ---- v60: süreç: üç adım kartı ---- */
+.sw-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;counter-reset:none}
+.sw-card{position:relative;display:flex;flex-direction:column;gap:1.1rem;padding:1rem 1rem 1.4rem;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease,border-color .25s;transition-delay:calc(var(--d)*140ms)}
+.sw.in .sw-card{opacity:1;transform:none}
+.sw-card:hover{border-color:rgba(255,255,255,.3)}
+.sw-card:not(:last-child)::after{content:"";position:absolute;top:28%;right:-1.25rem;width:.9rem;height:.9rem;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg)}
+.sw-card .sv{height:176px;display:flex;flex-direction:column;justify-content:center}
+.sw-card .sv-flow{flex-direction:row;align-items:center}
+.sw-card .sv-chat{display:grid;align-content:center}
+.sw-txt{padding:0 .4rem}
+.sw-txt h3{margin:.5rem 0 .4rem;font:700 1.2rem/1.25 Archivo,Arial,sans-serif}
+.sw-txt p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+:root[data-theme="light"] .sw-card{background:#FFFFFF}
+@media (max-width:900px){
+ .sw-steps{grid-template-columns:1fr;gap:1rem}
+ .sw-card{flex-direction:row;align-items:stretch;gap:1rem;padding:.8rem}
+ .sw-card .sv{flex:0 0 46%;height:auto;min-height:0;padding:.8rem}
+ .sw-card:not(:last-child)::after{top:auto;bottom:-.85rem;right:auto;left:50%;transform:translateX(-50%) rotate(135deg);width:.7rem;height:.7rem}
+ .sw-txt{padding:.2rem 0;align-self:center}.sw-txt h3{font-size:1.05rem}.sw-txt p{font-size:.88rem}.sw-n{font-size:1.7rem}
+}
+@media (max-width:520px){.sw-card{flex-direction:column}.sw-card .sv{flex:none}}
+@media (prefers-reduced-motion:reduce){.sw-card{opacity:1;transform:none;transition:none}}
+
+/* ---- v61: kart tıklama düzeltmesi (3D eğimde dokunuşu track yutuyordu) ---- */
+.ads-track{pointer-events:none}.ads-track>.ad{pointer-events:auto}
+
+/* ---- v62: ilanlar: motor / yedek parça sekmeleri ve arama ---- */
+.ads-tools{display:flex;flex-wrap:wrap;gap:.9rem 1.2rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.ads-seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ads-seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.3rem;border:0;border-radius:999px;background:transparent;color:var(--muted);font:700 .95rem Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap;transition:color .3s}
+.ads-seg button b{min-width:1.9em;padding:.12rem .45rem;border-radius:999px;background:rgba(255,255,255,.08);font:700 .72rem Archivo,Arial,sans-serif;color:inherit}
+.ads-seg button[aria-selected="true"]{color:#0B0B0D}
+.ads-seg button[aria-selected="true"] b{background:rgba(11,11,13,.14)}
+.ads-seg-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(135deg,var(--bronze1),var(--bronze2));box-shadow:0 8px 22px -10px rgba(228,230,234,.6);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ads.is-parts .ads-seg-ind{transform:translateX(100%)}
+.ads-q{position:relative;flex:1 1 300px;max-width:440px}
+.ads-q svg{position:absolute;left:.95rem;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.ads-q input{width:100%;padding:.8rem 1rem .8rem 2.7rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.95rem}
+.ads-q input:focus{border-color:var(--accent);outline:none}
+.chips .chip small{margin-left:.25rem;opacity:.6;font-size:.78em}
+.ads-rail.loading{opacity:.35;pointer-events:none;transition:opacity .2s}
+.ads-empty{display:grid;justify-items:center;gap:.6rem;padding:3rem 1.5rem;margin-top:1rem;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--muted)}
+.ads-empty b{color:var(--fg);font:700 1.1rem Archivo,Arial,sans-serif}
+.ads-empty .btn{margin-top:.6rem}
+.ads-empty[hidden],.ads-rail[hidden]{display:none}
+:root[data-theme="light"] .ads-seg{background:#FFFFFF}
+:root[data-theme="light"] .ads-seg button b{background:rgba(0,0,0,.06)}
+@media (max-width:600px){
+ .ads-seg{display:grid;width:100%}
+ .ads-seg button{padding:.65rem .6rem;font-size:.88rem}
+ .ads-q{flex-basis:100%;max-width:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -5vw;padding:0 5vw}
+ .chips::-webkit-scrollbar{display:none}
+ .chips .chip{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.ads-seg-ind{transition:none}}
 </style>
 </head>
 <body>
@@ -670,13 +699,15 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
 
 <section class="sec ads" id="ilanlar" aria-labelledby="ads-h">
   <div class="ads-head">
-    <div><h2 id="ads-h">Güncel ilanlarımız</h2><p class="ads-sub">sahibinden.com’daki motor ilanlarımız: sıfır sandık, komple ve çıkma motorlar. Fiyatlar ilandaki fiyatlardır; güncel fiyat ve stok için WhatsApp’tan yazın.</p></div>
+    <div><h2 id="ads-h">Güncel ilanlarımız</h2><p class="ads-sub">sahibinden.com’daki ilanlarımız: motorlar ve yedek parçalar. Fiyatlar ilandaki fiyatlardır; güncel fiyat ve stok için WhatsApp’tan yazın.</p></div>
     <a class="btn-ghost ads-all" id="adsAll" href="#" target="_blank" rel="noopener" hidden>Tüm ilanlarımız</a>
   </div>
+  <div class="ads-tools"><div class="ads-seg" role="tablist" aria-label="İlan grubu"><button type="button" role="tab" id="adsSegM" aria-selected="true" data-g="m">Motorlar <b id="adsNM"></b></button><button type="button" role="tab" id="adsSegP" aria-selected="false" data-g="p">Yedek parçalar <b id="adsNP"></b></button><i class="ads-seg-ind" aria-hidden="true"></i></div><label class="ads-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="adsQ" type="search" placeholder="Motor kodu, parça adı veya parça no ara" autocomplete="off" aria-label="İlanlarda ara"></label></div>
   <div class="ads-bar"><div class="chips" role="group" aria-label="İlan türü"></div>
     <div class="ads-nav"><button type="button" id="adsPrev" aria-label="Önceki ilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="adsNext" aria-label="Sonraki ilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="ads-count" id="adsCount" aria-live="polite"></span></div></div>
   <div class="ads-rail" id="adsRail" tabindex="0" role="region" aria-roledescription="carousel" aria-label="İlan listesi, sağa sola kaydırın"><ul class="ads-track" id="adsTrack"></ul></div>
   <div class="ads-prog" aria-hidden="true"><i id="adsProg"></i></div>
+  <div class="ads-empty" id="adsEmpty" hidden><b>Bu aramayla eşleşen ilan yok.</b><span>Aradığınız parça stokta olabilir; WhatsApp’tan sorun, hemen bakalım.</span><a class="btn" id="adsEmptyWa" href="#" target="_blank" rel="noopener">WhatsApp’tan sor</a></div>
 </section>
 <section class="eng" id="motor" aria-labelledby="eng-h">
   <div class="eng-sticky">
@@ -691,20 +722,14 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
 </section>
 
 
-<section class="sec pw" id="surec" aria-labelledby="pw-h">
-  <div class="pw-head"><span class="pw-kicker">Nasıl çalışıyoruz</span><h2 id="pw-h">Parça doğru gelsin diye şasi numarası istiyoruz</h2></div>
-  <div class="pw-grid">
-    <div class="pw-stage" aria-hidden="true">
-      <div class="pw-scene on"><div class="pw-card"><div class="pw-cardhead"><span>Ruhsat</span><i></i></div><div class="pw-lbl">Şasi No (VIN)</div><div class="pw-vin"><span style="--i:0" class="k">W</span><span style="--i:1" class="k">D</span><span style="--i:2" class="k">B</span><span style="--i:3">•</span><span style="--i:4">•</span><span style="--i:5">•</span><span style="--i:6">•</span><span style="--i:7">•</span><span style="--i:8">•</span><span style="--i:9">•</span><span style="--i:10">•</span><span style="--i:11">•</span><span style="--i:12">•</span><span style="--i:13">•</span><span style="--i:14">•</span><span style="--i:15">•</span><span style="--i:16">•</span></div><div class="pw-cap">17 hane</div></div></div>
-      <div class="pw-scene"><div class="pw-flow"><div class="pw-node"><b>Şasi no</b><small>17 hane</small></div><i class="pw-arrow"></i><div class="pw-node"><b>Motor kodu</b><small>OM651, M276…</small></div><i class="pw-arrow"></i><div class="pw-node hi"><b>Parça no</b><small>doğru eşleşme</small></div></div></div>
-      <div class="pw-scene"><div class="pw-chat"><div class="pw-b me">Merhaba, Mercedes’im için parça arıyorum.<small>Şasi no: W D B …</small></div><div class="pw-b you"><b>Değirmenci Motorlu Araçlar</b>Fiyat ve stok bilgisini size iletiyoruz.<div class="pw-skel"><i></i><i></i></div><span class="pw-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg></span></div></div></div>
-      <span class="pw-sample">Örnek görünüm</span>
-    </div>
-    <div class="pw-side">
-      <ol class="pw-list"><span class="pw-fill" aria-hidden="true"></span><li class="pw-step" tabindex="0"><span class="pw-n">01</span><div><h3>Şasi numaranızı gönderin</h3><p>Ruhsatta yazan 17 haneli numara.</p><span class="pw-tag">Ruhsat</span></div></li><li class="pw-step" tabindex="0"><span class="pw-n">02</span><div><h3>Motor kodunu doğrularız</h3><p>Şasi numarasıyla motor kodunu ve doğru parça numarasını belirleriz.</p><span class="pw-tag">Doğrulama</span></div></li><li class="pw-step" tabindex="0"><span class="pw-n">03</span><div><h3>Size yazarız</h3><p>Fiyat ve stok bilgisini WhatsApp’tan iletiriz.</p><span class="pw-tag">WhatsApp</span></div></li></ol>
-      <div class="pw-cta"><a class="btn" href="#iletisim">Şasi numarasıyla parça sor</a></div>
-    </div>
-  </div>
+<section class="sec sw" id="surec" aria-labelledby="pw-h">
+  <div class="sv-head"><span class="pw-kicker">Nasıl çalışıyoruz</span><h2 id="pw-h">Parça doğru gelsin diye şasi numarası istiyoruz</h2><p class="sv-lead">Üç adımda aracınıza uyan parça.</p></div>
+  <ol class="sw-steps">
+    <li class="sw-card" style="--d:0"><div class="sv sv-vin" aria-hidden="true"><div class="sv-cardhead"><span>Ruhsat</span><i></i></div><div class="sv-lbl">Şasi No (VIN)</div><div class="sv-cells"><span style="--i:0" class="k">W</span><span style="--i:1" class="k">D</span><span style="--i:2" class="k">B</span><span style="--i:3">•</span><span style="--i:4">•</span><span style="--i:5">•</span><span style="--i:6">•</span><span style="--i:7">•</span><span style="--i:8">•</span><span style="--i:9">•</span><span style="--i:10">•</span><span style="--i:11">•</span><span style="--i:12">•</span><span style="--i:13">•</span><span style="--i:14">•</span><span style="--i:15">•</span><span style="--i:16">•</span></div><div class="sv-cap">17 hane</div></div><div class="sw-txt"><span class="sw-n">01</span><h3>Şasi numaranızı gönderin</h3><p>Ruhsatta yazan 17 haneli numara. Okuyamazsanız ruhsatın fotoğrafını atmanız yeterli.</p></div></li>
+    <li class="sw-card" style="--d:1"><div class="sv sv-flow" aria-hidden="true"><div class="sv-node"><small>Şasi no</small><b>WDB…</b></div><i class="sv-arrow"></i><div class="sv-node"><small>Motor kodu</small><b>OM651</b></div><i class="sv-arrow"></i><div class="sv-node hi"><small>Parça no</small><b>A651…</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg></div></div><div class="sw-txt"><span class="sw-n">02</span><h3>Motor kodunu doğrularız</h3><p>Şasi numarasından motor kodunu ve aracınıza uyan doğru parça numarasını buluruz.</p></div></li>
+    <li class="sw-card" style="--d:2"><div class="sv sv-chat" aria-hidden="true"><div class="sv-b me">Merhaba, şasi no: WDB…</div><div class="sv-b you"><b>Değirmenci</b>Parça stokta. Fiyatı yazıyorum.<span class="sv-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg></span></div></div><div class="sw-txt"><span class="sw-n">03</span><h3>Size WhatsApp’tan yazarız</h3><p>Fiyat ve stok bilgisini yazılı iletiriz. Parçayı Ostim’deki adresimizden teslim alırsınız.</p></div></li>
+  </ol>
+  <div class="sv-cta"><a class="btn" href="#iletisim">Şasi numarasıyla parça sor</a></div>
 </section>
 <section class="sec finder" id="aileler" aria-labelledby="fd-h">
   <h2 id="fd-h">Motor kodunuzu bulun, parçayı hemen sorun</h2>
@@ -1173,18 +1198,42 @@ var WA_NUMBER = "905366187888";
     {"cat":"Çıkma dolu motor","t":"MERCEDES W203 C180 C200 KOMPRESÖR DOLU MOTOR","code":"M271","fit":"W203, C 180, C 200","cond":"Çıkma","price":"185.000 ₺","no":"1320672456","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-w203-c180-c200-kompresor-dolu-motor-1320672456/detay","img":"https://i0.shbdn.com/photos/67/24/56/x5_1320672456ukw.avif"},
     {"cat":"Komple motor","t":"MERCEDES 271CGİ KOMPLE MOTOR 271 EVO 271 CGİ C180 TURBOLU","code":"M271","fit":"C 180","cond":"Çıkma","price":"300.000 ₺","no":"1318269954","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-271cgi-komple-motor-271-evo-271-cgi-c180-turbolu-1318269954/detay","img":"https://i0.shbdn.com/photos/26/99/54/x5_1318269954g1u.avif"},
     {"cat":"Çıkma dolu motor","t":"MERCEDES W212 E 250 CGİ SANDIK MOTOR 271 EVO E250 BENZİNLİ","code":"M271","fit":"W212, E 250","cond":"Çıkma","price":"300.000 ₺","no":"1318268724","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercdes-w212-e-250-cgi-sandik-motor-271-evo-e250-benzinli-1318268724/detay","img":"https://i0.shbdn.com/photos/26/87/24/x5_1318268724egl.avif"},
+    {"cat":"Sıfır sandık motor","t":"MERCEDES 642 SIFIR SANDIK MOTOR 642864 642862 642861 642858","code":"OM642","fit":"","cond":"Sıfır","price":"1.050.000 ₺","no":"1318258399","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-642-sifir-sandik-motor-642864-642862-642861-642858-1318258399/detay","img":"https://i0.shbdn.com/photos/25/83/99/x5_1318258399z5r.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES 642 SIFIR SANDIK MOTOR 642856 642855 642854 642853","code":"OM642","fit":"","cond":"Sıfır","price":"1.050.000 ₺","no":"1318256155","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-642-sifir-sandik-motor-642856-642855-642854-642853-1318256155/detay","img":"https://i0.shbdn.com/photos/25/61/55/x5_13182561556ik.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES 642 SIFIR SANDIK MOTOR 642852 642850 642838 642836","code":"OM642","fit":"","cond":"Sıfır","price":"1.050.000 ₺","no":"1318255104","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-642-sifir-sandik-motor-642852-642850-642838-642836-1318255104/detay","img":"https://i0.shbdn.com/photos/25/51/04/x5_131825510420y.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES M113 E500 SIFIR SANDIK MOTOR 113 960","code":"M113","fit":"E 500","cond":"Sıfır","price":"245.000 ₺","no":"1318254104","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m113-e500-sifir-sandik-motor-113-960-1318254104/detay","img":"https://i0.shbdn.com/photos/25/41/04/x5_1318254104af5.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES M113 CL500 SIFIR SANDIK MOTOR 113 960","code":"M113","fit":"CL 500","cond":"Sıfır","price":"245.000 ₺","no":"1318253011","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m113-cl500-sifir-sandik-motor-113-960-1318253011/detay","img":"https://i0.shbdn.com/photos/25/30/11/x5_1318253011amv.avif"},
-    {"cat":"Sıfır sandık motor","t":"MERCEDES G500 M113 SIFIR SANDIK MOTOR 113 960","code":"M113","fit":"G 500","cond":"Sıfır","price":"245.000 ₺","no":"1318252918","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-g500-m113-sifir-sandik-motor-113-960-1318252918/detay","img":"https://i0.shbdn.com/photos/25/29/18/x5_1318252918xwn.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES CLS 500 M113 SIFIR SANDIK MOTOR 113967","code":"M113","fit":"CLS 500","cond":"Sıfır","price":"245.000 ₺","no":"1318250797","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-cls-500-m113-sifir-sandik-motor-113967-1318250797/detay","img":"https://i0.shbdn.com/photos/25/07/97/x5_1318250797k4z.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES W220 S500 SIFIR SANDIK KOMPLE MOTOR 113960","code":"M113","fit":"W220, S 500","cond":"Sıfır","price":"245.000 ₺","no":"1318222736","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-w220-s500-sifir-sandik-komple-motor-113960-1318222736/detay","img":"https://i0.shbdn.com/photos/22/27/36/x5_13182227369po.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES W211 E500 SIFIR SANDIK KOMPLE MOTOR 113960","code":"M113","fit":"W211, E 500","cond":"Sıfır","price":"245.000 ₺","no":"1318222395","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-w211-e500-sifir-sandik-komple-motor-113960-1318222395/detay","img":"https://i0.shbdn.com/photos/22/23/95/x5_1318222395jwy.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES G350 642886 SIFIR SANDIK MOTOR 642 DOLU","code":"OM642","fit":"G 350","cond":"Sıfır","price":"1.050.000 ₺","no":"1318218035","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-g350-642886-sifir-sandik-motor-642-dolu-1318218035/detay","img":"https://i0.shbdn.com/photos/21/80/35/x5_1318218035lmu.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES W206 C200 4 MATİC SIFIR SANDIK MOTOR 245915 DOLU","code":"M254","fit":"W206, C 200, 4MATIC","cond":"Sıfır","price":"550.000 ₺","no":"1318216292","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-w206-c200-4-matic-sifir-sandik-motor-245915-dolu-1318216292/detay","img":"https://i0.shbdn.com/photos/21/62/92/x5_1318216292x4h.avif"},
     {"cat":"Sıfır sandık motor","t":"MERCEDES W212 E180 KOMPLE SIFIR SANDIK MOTOR 274 910","code":"M274","fit":"W212, E 180","cond":"Sıfır","price":"550.000 ₺","no":"1318192640","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-w212-e180-kople-sifir-sandik-motor-274-910-1318192640/detay","img":"https://i0.shbdn.com/photos/19/26/40/x5_13181926400ts.avif"},
-    {"cat":"Sıfır sandık motor","t":"MERCEDES ML500 SIFIR SANDIK MOTOR 113964 ML 500","code":"M113","fit":"ML 500","cond":"Sıfır","price":"245.000 ₺","no":"1318182632","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-ml500-sifir-sandik-motor-113964-ml-500-1318182632/detay","img":"https://i0.shbdn.com/photos/18/26/32/x5_1318182632l0k.avif"}
+    {"cat":"Sıfır sandık motor","t":"MERCEDES W213 E180 BENZİNLİ SIFIR SANDIK MOTOR 274 910","code":"M274","fit":"W213, E 180","cond":"Sıfır","price":"550.000 ₺","no":"1318190960","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-w213-e180-benzinli-sifir-sandik-motor-274-910-1318190960/detay","img":"https://i0.shbdn.com/photos/19/09/60/x5_13181909600o5.avif"},
+    {"cat":"Sıfır sandık motor","t":"MERCEDES ML500 SIFIR SANDIK MOTOR 113964 ML 500","code":"M113","fit":"ML 500","cond":"Sıfır","price":"245.000 ₺","no":"1318182632","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-ml500-sifir-sandik-motor-113964-ml-500-1318182632/detay","img":"https://i0.shbdn.com/photos/18/26/32/x5_1318182632l0k.avif"},
+    {"cat":"Komple motor","t":"MERCEDES OM628.969 ML 400 CDİ MOTOR KOMPLE DOLU","code":"OM628","fit":"ML 400","cond":"Çıkma","price":"250.000 ₺","no":"1340910673","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om628.969-ml-400-cdi-motor-kople-dolu-1340910673/detay","img":"https://i0.shbdn.com/photos/91/06/73/x5_1340910673ewx.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM646 MOTOR E220 CDİ W211 OM646","code":"OM646","fit":"E 220, W211","cond":"Çıkma","price":"150.000 ₺","no":"1339678007","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om646-motor-e220-cdi-w211-om646-1339678007/detay","img":"https://i0.shbdn.com/photos/67/80/07/x5_1339678007s2z.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM646 MOTOR C220 W204 646 C220. W204","code":"OM646","fit":"C 220, W204","cond":"Çıkma","price":"150.000 ₺","no":"1339678139","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om646-motor-c220-w204-646-c220-w204-1339678139/detay","img":"https://i0.shbdn.com/photos/67/81/39/x5_1339678139d7x.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM646 MOTOR C220 CDİ W203 OM646","code":"OM646","fit":"C 220, W203","cond":"Çıkma","price":"150.000 ₺","no":"1339677312","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om646-motor-c220-cdi-w203-om646-1339677312/detay","img":"https://i0.shbdn.com/photos/67/73/12/x5_1339677312dp5.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M271 KOMPRESÖR MOTOR CLK200 CLK 200","code":"M271","fit":"CLK 200","cond":"Çıkma","price":"185.000 ₺","no":"1339676428","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m271-kompresor-motor-clk200-clk-200-1339676428/detay","img":"https://i0.shbdn.com/photos/67/64/28/x5_1339676428oh4.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M271 KOMPRESÖR MOTOR E200 W211","code":"M271","fit":"E 200, W211","cond":"Çıkma","price":"185.000 ₺","no":"1339676025","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m271-kompresor-motor-e200-w211-1339676025/detay","img":"https://i0.shbdn.com/photos/67/60/25/x5_13396760257gs.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M271 KOMPRESÖR MOTOR C200 W204","code":"M271","fit":"C 200, W204","cond":"Çıkma","price":"185.000 ₺","no":"1339675953","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m271-kompresor-motor-c200-w204-1339675953/detay","img":"https://i0.shbdn.com/photos/67/59/53/x5_13396759539dn.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M271 KOMPRESÖR MOTOR C180 W204","code":"M271","fit":"C 180, W204","cond":"Çıkma","price":"185.000 ₺","no":"1339674406","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m271-kompresor-motor-c180-w204-1339674406/detay","img":"https://i0.shbdn.com/photos/67/44/06/x5_1339674406aeu.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES 271 KOMPRESÖR MOTOR C200 W203","code":"M271","fit":"C 200, W203","cond":"Çıkma","price":"185.000 ₺","no":"1339674527","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-271-kompresor-motor-c200-w203-1339674527/detay","img":"https://i0.shbdn.com/photos/67/45/27/x5_1339674527s0l.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES 271 KOMPRESÖR MOTOR C180 W203","code":"M271","fit":"C 180, W203","cond":"Çıkma","price":"185.000 ₺","no":"1339673337","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-271-kompresor-motor-c180-w203-1339673337/detay","img":"https://i0.shbdn.com/photos/67/33/37/x5_1339673337eam.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM651 MOTOR","code":"OM651","fit":"","cond":"Çıkma","price":"300.000 ₺","no":"1339343837","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om651-motor-1339343837/detay","img":"https://i0.shbdn.com/photos/34/38/37/x5_1339343837rnu.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM651 MOTOR","code":"OM651","fit":"","cond":"Çıkma","price":"300.000 ₺","no":"1339344063","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om651-motor-1339344063/detay","img":"https://i0.shbdn.com/photos/34/40/63/x5_13393440636vn.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM651 MOTOR","code":"OM651","fit":"","cond":"Çıkma","price":"250.000 ₺","no":"1339343027","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om651-motor-1339343027/detay","img":"https://i0.shbdn.com/photos/34/30/27/x5_1339343027u5g.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM651 MOTOR","code":"OM651","fit":"","cond":"Çıkma","price":"300.000 ₺","no":"1339342427","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om651-motor-1339342427/detay","img":"https://i0.shbdn.com/photos/34/24/27/x5_1339342427gol.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM651 MOTOR","code":"OM651","fit":"","cond":"Çıkma","price":"300.000 ₺","no":"1339332176","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om651-motor-1339332176/detay","img":"https://i0.shbdn.com/photos/33/21/76/x5_1339332176jiu.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES OM651 MOTOR","code":"OM651","fit":"","cond":"Çıkma","price":"250.000 ₺","no":"1339330977","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-om651-motor-1339330977/detay","img":"https://i0.shbdn.com/photos/33/09/77/x5_1339330977jet.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M274.920 KANTRONİKSİZ MOTOR","code":"M274","fit":"","cond":"Çıkma","price":"375.000 ₺","no":"1339316161","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m274.920-kantroniksiz-motor-1339316161/detay","img":"https://i0.shbdn.com/photos/31/61/61/x5_13393161619z4.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M274.920 KANTRONİKSİZ MOTOR","code":"M274","fit":"","cond":"Çıkma","price":"375.000 ₺","no":"1339315027","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m274.920-kantroniksiz-motor-1339315027/detay","img":"https://i0.shbdn.com/photos/31/50/27/x5_1339315027h40.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M274.920 KANTRONİKSİZ MOTOR","code":"M274","fit":"","cond":"Çıkma","price":"375.000 ₺","no":"1339315269","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m274.920-kantroniksiz-motor-1339315269/detay","img":"https://i0.shbdn.com/photos/31/52/69/x5_13393152697i4.avif"},
+    {"cat":"Çıkma dolu motor","t":"MERCEDES M274.920 KANTRONİKSİZ MOTOR","code":"M274","fit":"","cond":"Çıkma","price":"375.000 ₺","no":"1339313940","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m274.920-kantroniksiz-motor-1339313940/detay","img":"https://i0.shbdn.com/photos/31/39/40/x5_1339313940hpl.avif"},
+    {"cat":"Sıfır sandık motor","t":"MERCEDES M113 SIFIR MOTOR E500 M113.960","code":"M113","fit":"E 500","cond":"Sıfır","price":"245.000 ₺","no":"1337987966","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-m113-sifir-motor-e500-m113.960-1337987966/detay","img":"https://i0.shbdn.com/photos/98/79/66/x5_1337987966did.avif"},
+    {"cat":"Komple motor","t":"MERCEDES 264920 KOMPLE MOTOR E200 W213","code":"M264","fit":"E 200, W213","cond":"Çıkma","price":"350.000 ₺","no":"1318220119","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-264920-kople-motor-e200-w213-1318220119/detay","img":"https://i0.shbdn.com/photos/22/01/19/x5_1318220119apo.avif"},
+    {"cat":"Sıfır sandık motor","t":"MERCEDES 651 960 KOMPLE SIFIR MOTOR","code":"OM651","fit":"","cond":"Sıfır","price":"610.000 ₺","no":"1318186800","url":"https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-mercedes-651-960-komple-sifir-motor-1318186800/detay","img":"https://i0.shbdn.com/photos/18/68/00/x5_1318186800kca.avif"}
   ];
   // ILANLAR:BITIS
   var rail = document.getElementById("adsRail"), track = document.getElementById("adsTrack");
@@ -1201,8 +1250,47 @@ var WA_NUMBER = "905366187888";
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(m);
   }
   if (STORE && all) { all.href = STORE; all.hidden = false; }
-  var cats = ["Tümü"]; LISTINGS.forEach(function(l){ if (cats.indexOf(l.cat) < 0) cats.push(l.cat); });
-  chipsEl.innerHTML = cats.map(function(c){ return '<button type="button" class="chip" aria-pressed="' + (c === cur) + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
+  // Gruplar: m = motorlar (LISTINGS, sayfada), p = yedek parçalar (assets/parcalar.json, sekme açılınca yüklenir)
+  var PREFIX = "https://www.sahibinden.com/ilan/yedek-parca-aksesuar-donanim-tuning-otomotiv-ekipmanlari-yedek-parca-";
+  var PCATS = ["Turbo ve hava", "Şanzıman ve aktarma", "Kaporta ve iç donanım", "Krank, eksantrik, piston", "Yağlama ve soğutma", "Silindir kapağı ve blok", "Elektrik ve klima", "Yakıt ve enjeksiyon", "Diğer parçalar"];
+  var group = "m", SRC = LISTINGS, PARTS = null, query = "";
+  var segM = document.getElementById("adsSegM"), segP = document.getElementById("adsSegP"), qEl = document.getElementById("adsQ");
+  var emptyEl = document.getElementById("adsEmpty"), emptyWa = document.getElementById("adsEmptyWa");
+  document.getElementById("adsNM").textContent = LISTINGS.length;
+  function img6(n, s){ var d = n.slice(-6); return "https://i0.shbdn.com/photos/" + d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4) + "/x5_" + n + s + ".avif"; }
+  function expand(p){ return { cat: p.c, t: p.t, code: p.k, pno: p.p, fit: p.f, cond: p.d, price: p.r + " ₺", no: p.n, url: PREFIX + p.u + "-" + p.n + "/detay", img: img6(p.n, p.s), part: true }; }
+  function loadParts(){
+    if (PARTS) return Promise.resolve(PARTS);
+    return fetch("assets/parcalar.json").then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(a){ PARTS = a.map(expand); return PARTS; });
+  }
+  function norm(s){ return String(s || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[\s.\-_,/()]/g, ""); }
+  function match(l){ if (!query) return true; var q = norm(query); return norm(l.t + " " + l.code + " " + (l.pno || "") + " " + l.fit + " " + l.cat).indexOf(q) >= 0; }
+  function buildChips(){
+    var order = group === "p" ? PCATS : ["Sıfır sandık motor", "Komple motor", "Çıkma dolu motor"];
+    var counts = {}; SRC.forEach(function(l){ if (match(l)) counts[l.cat] = (counts[l.cat] || 0) + 1; });
+    var total = 0; Object.keys(counts).forEach(function(k){ total += counts[k]; });
+    var cats = ["Tümü"].concat(order.filter(function(c){ return counts[c]; }));
+    if (cats.indexOf(cur) < 0) cur = "Tümü";
+    chipsEl.innerHTML = cats.map(function(c){ var n = c === "Tümü" ? total : counts[c]; return '<button type="button" class="chip" aria-pressed="' + (c === cur) + '" data-c="' + esc(c) + '">' + esc(c) + ' <small>' + n + '</small></button>'; }).join("");
+  }
+  function setGroup(g){
+    if (g === group) return;
+    group = g; cur = "Tümü";
+    segM.setAttribute("aria-selected", g === "m"); segP.setAttribute("aria-selected", g === "p");
+    rail.closest(".ads").classList.toggle("is-parts", g === "p");
+    if (g === "m") { SRC = LISTINGS; buildChips(); render(0, true); return; }
+    rail.classList.add("loading");
+    loadParts().then(function(p){ SRC = p; document.getElementById("adsNP").textContent = p.length; rail.classList.remove("loading"); if (group === "p") { buildChips(); render(0, true); } })
+      .catch(function(){ rail.classList.remove("loading"); SRC = []; buildChips(); render(0, false); });
+  }
+  segM.addEventListener("click", function(){ setGroup("m"); });
+  segP.addEventListener("click", function(){ setGroup("p"); });
+  [segM, segP].forEach(function(b, i){ b.addEventListener("keydown", function(e){ if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); var o = i ? segM : segP; o.focus(); o.click(); } }); });
+  var qt = 0;
+  qEl.addEventListener("input", function(){ clearTimeout(qt); qt = setTimeout(function(){ query = qEl.value.trim(); buildChips(); render(0, true); }, 160); });
+  loadParts().then(function(p){ document.getElementById("adsNP").textContent = p.length; }).catch(function(){});
+  buildChips();
   chipsEl.addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
     cur = b.getAttribute("data-c");
@@ -1210,15 +1298,20 @@ var WA_NUMBER = "905366187888";
     render(0, true);
   });
   function cardHTML(l){
+    var spec = l.part
+      ? '<dt>Parça no</dt><dd>' + esc(l.pno || "—") + '</dd><dt>Motor / şanzıman</dt><dd>' + esc(l.code || "—") + '</dd><dt>Durum</dt><dd>' + esc(l.cond || "—") + '</dd>'
+      : '<dt>Motor kodu</dt><dd>' + esc(l.code || "—") + '</dd><dt>Uyumlu modeller</dt><dd>' + esc(l.fit || "—") + '</dd><dt>Durum</dt><dd>' + esc(l.cond || "—") + '</dd>';
     return '<li class="ad"><article class="ad-in"><div class="ad-img">' + (l.img ? '<img src="' + esc(l.img) + '" alt="' + esc(l.t) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : ICON) +
       '<span class="ad-tag">' + esc(l.cat) + '</span>' + (l.sample ? '<span class="ad-tag ad-sample">Örnek</span>' : '') + '</div>' +
-      '<div class="ad-body"><h3 class="ad-title">' + esc(l.t) + '</h3><dl class="ad-spec"><dt>Motor kodu</dt><dd>' + esc(l.code || "—") + '</dd><dt>Uyumlu modeller</dt><dd>' + esc(l.fit || "—") + '</dd><dt>Durum</dt><dd>' + esc(l.cond || "—") + '</dd></dl>' +
+      '<div class="ad-body"><h3 class="ad-title">' + esc(l.t) + '</h3><dl class="ad-spec">' + spec + '</dl>' +
       '<div class="ad-price">' + (l.price ? esc(l.price) : '<small>Fiyat için yazın</small>') + '</div><div class="ad-cta">' +
       (l.url ? '<a class="s" href="' + esc(l.url) + '" target="_blank" rel="noopener">sahibinden.com’da gör</a>' : "") +
       '<a class="p" href="' + esc(wa(l)) + '" target="_blank" rel="noopener">WhatsApp’tan sor</a></div></div><span class="ad-sheen"></span></article></li>';
   }
   function render(first, anim){
-    var list = LISTINGS.filter(function(l){ return cur === "Tümü" || l.cat === cur; });
+    var list = SRC.filter(function(l){ return (cur === "Tümü" || l.cat === cur) && match(l); });
+    emptyEl.hidden = list.length > 0; rail.hidden = list.length === 0;
+    if (!list.length) emptyWa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Merhaba, sitenizde bulamadım: " + (query || "parça") + ". Stokta var mı?");
     var grid = gm.matches;
     rail.setAttribute("aria-label", grid ? "İlan listesi, sayfalar halinde. Sayfa değiştirmek için sağ ve sol ok tuşları" : "İlan listesi, sağa sola kaydırın");
     prev.setAttribute("aria-label", grid ? "Önceki sayfa" : "Önceki ilan"); next.setAttribute("aria-label", grid ? "Sonraki sayfa" : "Sonraki ilan");
@@ -1473,28 +1566,10 @@ var WA_NUMBER = "905366187888";
 </script>
 <script>
 (function(){
-  var sec = document.getElementById("surec"); if (!sec) return;
-  var steps = [].slice.call(sec.querySelectorAll(".pw-step")), scenes = [].slice.call(sec.querySelectorAll(".pw-scene")), fill = sec.querySelector(".pw-fill");
-  var cur = -1, tick = false;
-  function set(i){
-    if (i === cur) return; cur = i;
-    steps.forEach(function(s, k){ s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); if (k === i) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current"); });
-    scenes.forEach(function(s, k){ s.classList.toggle("on", k === i); });
-    if (fill) fill.style.height = "calc(" + ((i) / (steps.length - 1) * 100) + "% - 28px)";
-  }
-  function pick(){
-    tick = false;
-    var mid = window.innerHeight * 0.5, best = 0, bd = 1e9;
-    steps.forEach(function(s, i){ var r = s.getBoundingClientRect(), d = Math.abs(r.top + Math.min(r.height, 220) / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    set(best);
-  }
-  function onS(){ if (!tick) { tick = true; requestAnimationFrame(pick); } }
-  window.addEventListener("scroll", onS, { passive: true }); window.addEventListener("resize", onS);
-  steps.forEach(function(s, i){
-    s.addEventListener("click", function(){ set(i); s.scrollIntoView({ behavior: "smooth", block: "center" }); });
-    s.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(i); } });
-  });
-  set(0); pick();
+  var s=document.querySelector(".sw"); if(!s) return;
+  if(!("IntersectionObserver" in window)){ s.classList.add("in"); return; }
+  var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ s.classList.add("in"); io.disconnect(); } },{threshold:.2});
+  io.observe(s);
 })();
 </script>
 </body>
