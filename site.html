@@ -688,6 +688,17 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
  .ad-img::after{display:none}
 }
 .ad-spec .ad-no{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ---- v65: sahibinden bağlantıları logo rozeti olarak ---- */
+.shb{display:inline-block;padding:.22em .55em .26em;border-radius:4px;background:#FFE800;color:#1A1A1A;font:800 .95em/1 Arial,Helvetica,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.ad-cta .s{display:flex;align-items:center;justify-content:center;background:#FFE800;border-color:#FFE800}
+.ad-cta .s .shb{padding:0;background:none;font-size:1.02rem}
+.ad-cta .s:hover{filter:brightness(1.05)}
+.ads-all{display:inline-flex;align-items:center;gap:.7rem;padding:.45rem .55rem .45rem .45rem;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--fg);text-decoration:none;font:600 .92rem Archivo,Arial,sans-serif;transition:border-color .25s,transform .25s}
+.ads-all:hover{border-color:#FFE800;transform:translateY(-1px)}
+.ads-all .shb{font-size:1.05rem;padding:.45em .7em .5em;border-radius:8px}
+.ads-all-t{display:inline-flex;align-items:center;gap:.35rem;padding-right:.4rem}
+.ads-all-t svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -723,7 +734,7 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
 <section class="sec ads" id="ilanlar" aria-labelledby="ads-h">
   <div class="ads-head">
     <div><h2 id="ads-h">Güncel ilanlarımız</h2><p class="ads-sub">sahibinden.com’daki ilanlarımız: motorlar ve yedek parçalar. Fiyatlar ilandaki fiyatlardır; güncel fiyat ve stok için WhatsApp’tan yazın.</p></div>
-    <a class="btn-ghost ads-all" id="adsAll" href="#" target="_blank" rel="noopener" hidden>Tüm ilanlarımız</a>
+    <a class="ads-all" id="adsAll" href="#" target="_blank" rel="noopener" aria-label="Tüm ilanlarımız sahibinden.com mağazamızda" hidden><span class="shb">sahibinden.com</span><span class="ads-all-t">Tüm ilanlarımız<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
   </div>
   <div class="ads-tools"><div class="ads-seg" role="tablist" aria-label="İlan grubu"><button type="button" role="tab" id="adsSegM" aria-selected="true" data-g="m">Motorlar <b id="adsNM"></b></button><button type="button" role="tab" id="adsSegP" aria-selected="false" data-g="p">Yedek parçalar <b id="adsNP"></b></button><i class="ads-seg-ind" aria-hidden="true"></i></div><label class="ads-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="adsQ" type="search" placeholder="Motor kodu, parça adı veya parça no ara" autocomplete="off" aria-label="İlanlarda ara"></label></div>
   <div class="ads-bar"><div class="chips" role="group" aria-label="İlan türü"></div>
@@ -1001,7 +1012,7 @@ if(window.__engForce)window.__engForce();else window.dispatchEvent(new Event('sc
 var started=false;
 function load(){
   if(started)return;started=true;
-  var model=fetch('assets/engine.bin?v=52f898e').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
+  var model=fetch('assets/engine.bin?v=9b3ff18').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
   var s=document.createElement('script');
   s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   s.onload=function(){model.then(boot);};
@@ -1292,7 +1303,7 @@ var WA_NUMBER = "905366187888";
   function expand(p){ return { cat: p.c, t: p.t, code: p.k, pno: p.p, fit: p.f, cond: p.d, price: p.r + " ₺", no: p.n, url: PREFIX + p.u + "-" + p.n + "/detay", img: img6(p.n, p.s), part: true }; }
   function loadParts(){
     if (PARTS) return Promise.resolve(PARTS);
-    return fetch("assets/parcalar.json?v=52f898e").then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    return fetch("assets/parcalar.json?v=9b3ff18").then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(a){ PARTS = a.map(expand); return PARTS; });
   }
   function norm(s){ return String(s || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[\s.\-_,/()]/g, ""); }
@@ -1337,7 +1348,7 @@ var WA_NUMBER = "905366187888";
       '<span class="ad-tag">' + esc(l.cat) + '</span>' + (l.sample ? '<span class="ad-tag ad-sample">Örnek</span>' : '') + '</div>' +
       '<div class="ad-body"><h3 class="ad-title">' + esc(l.t) + '</h3><dl class="ad-spec">' + spec + '</dl>' +
       '<div class="ad-price">' + (l.price ? esc(l.price) : '<small>Fiyat için yazın</small>') + '</div><div class="ad-cta">' +
-      (l.url ? '<a class="s" href="' + esc(l.url) + '" target="_blank" rel="noopener">sahibinden.com’da gör</a>' : "") +
+      (l.url ? '<a class="s" href="' + esc(l.url) + '" target="_blank" rel="noopener" aria-label="İlanı sahibinden.com’da gör" title="İlanı sahibinden.com’da gör"><span class="shb">sahibinden.com</span></a>' : "") +
       '<a class="p" href="' + esc(wa(l)) + '" target="_blank" rel="noopener">WhatsApp’tan sor</a></div></div><span class="ad-sheen"></span></article></li>';
   }
   function render(first, anim){
