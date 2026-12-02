@@ -687,6 +687,7 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
  .eng-cue i{animation:none}
  .ad-img::after{display:none}
 }
+.ad-spec .ad-no{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -1000,7 +1001,7 @@ if(window.__engForce)window.__engForce();else window.dispatchEvent(new Event('sc
 var started=false;
 function load(){
   if(started)return;started=true;
-  var model=fetch('assets/engine.bin?v=f95cdca').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
+  var model=fetch('assets/engine.bin?v=52f898e').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
   var s=document.createElement('script');
   s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   s.onload=function(){model.then(boot);};
@@ -1291,11 +1292,11 @@ var WA_NUMBER = "905366187888";
   function expand(p){ return { cat: p.c, t: p.t, code: p.k, pno: p.p, fit: p.f, cond: p.d, price: p.r + " ₺", no: p.n, url: PREFIX + p.u + "-" + p.n + "/detay", img: img6(p.n, p.s), part: true }; }
   function loadParts(){
     if (PARTS) return Promise.resolve(PARTS);
-    return fetch("assets/parcalar.json?v=f95cdca").then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    return fetch("assets/parcalar.json?v=52f898e").then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(a){ PARTS = a.map(expand); return PARTS; });
   }
   function norm(s){ return String(s || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[\s.\-_,/()]/g, ""); }
-  function match(l){ if (!query) return true; var q = norm(query); return norm(l.t + " " + l.code + " " + (l.pno || "") + " " + l.fit + " " + l.cat).indexOf(q) >= 0; }
+  function match(l){ if (!query) return true; var q = norm(query); return norm(l.t + " " + l.code + " " + (l.pno || "") + " " + l.fit + " " + l.cat + " " + (l.no || "")).indexOf(q) >= 0; }
   function buildChips(){
     var order = group === "p" ? PCATS : ["Sıfır sandık motor", "Komple motor", "Çıkma dolu motor"];
     var counts = {}; SRC.forEach(function(l){ if (match(l)) counts[l.cat] = (counts[l.cat] || 0) + 1; });
@@ -1331,6 +1332,7 @@ var WA_NUMBER = "905366187888";
     var spec = l.part
       ? '<dt>Parça no</dt><dd>' + esc(l.pno || "—") + '</dd><dt>Motor / şanzıman</dt><dd>' + esc(l.code || "—") + '</dd><dt>Durum</dt><dd>' + esc(l.cond || "—") + '</dd>'
       : '<dt>Motor kodu</dt><dd>' + esc(l.code || "—") + '</dd><dt>Uyumlu modeller</dt><dd>' + esc(l.fit || "—") + '</dd><dt>Durum</dt><dd>' + esc(l.cond || "—") + '</dd>';
+    if (l.no) spec += '<dt>İlan no</dt><dd class="ad-no">' + esc(l.no) + '</dd>';
     return '<li class="ad"><article class="ad-in"><div class="ad-img">' + (l.img ? '<img src="' + esc(l.img) + '" alt="' + esc(l.t) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : ICON) +
       '<span class="ad-tag">' + esc(l.cat) + '</span>' + (l.sample ? '<span class="ad-tag ad-sample">Örnek</span>' : '') + '</div>' +
       '<div class="ad-body"><h3 class="ad-title">' + esc(l.t) + '</h3><dl class="ad-spec">' + spec + '</dl>' +
