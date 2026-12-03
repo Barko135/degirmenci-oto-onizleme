@@ -725,6 +725,12 @@ footer a:focus-visible{outline:3px solid #E4E6EA;outline-offset:3px}
 #waf::before{width:24px;height:24px}
 #wa5{display:inline-flex;align-items:center;gap:.4rem;color:#25D366}
 #wa5::before{width:1.1em;height:1.1em}
+/* ---- v69: ilan kartı butonları yan yana, daha küçük ---- */
+.ad-cta{flex-wrap:nowrap;gap:.4rem}
+.ad-cta a{flex:1 1 0;min-width:0;white-space:nowrap;padding:.5rem .55rem;font-size:.8rem;border-radius:7px}
+.ad-cta .s .shb{font-size:.84rem}
+.ad-cta .p{gap:.35rem}
+.ad-cta .p::before{width:1em;height:1em}
 </style>
 </head>
 <body>
@@ -1040,7 +1046,7 @@ if(window.__engForce)window.__engForce();else window.dispatchEvent(new Event('sc
 var started=false;
 function load(){
   if(started)return;started=true;
-  var model=fetch('assets/engine.bin?v=2f484f9').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
+  var model=fetch('assets/engine.bin?v=2b4e7ca').then(function(x){if(!x.ok)throw 0;return x.arrayBuffer();}).catch(function(){return null;});
   var s=document.createElement('script');
   s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   s.onload=function(){model.then(boot);};
@@ -1331,7 +1337,7 @@ var WA_NUMBER = "905366187888";
   function expand(p){ return { cat: p.c, t: p.t, code: p.k, pno: p.p, fit: p.f, cond: p.d, price: p.r + " ₺", no: p.n, url: PREFIX + p.u + "-" + p.n + "/detay", img: img6(p.n, p.s), part: true }; }
   function loadParts(){
     if (PARTS) return Promise.resolve(PARTS);
-    return fetch("assets/parcalar.json?v=2f484f9").then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    return fetch("assets/parcalar.json?v=2b4e7ca").then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(a){ PARTS = a.map(expand); return PARTS; });
   }
   function norm(s){ return String(s || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/[\s.\-_,/()]/g, ""); }
@@ -1377,7 +1383,7 @@ var WA_NUMBER = "905366187888";
       '<div class="ad-body"><h3 class="ad-title">' + esc(l.t) + '</h3><dl class="ad-spec">' + spec + '</dl>' +
       '<div class="ad-price">' + (l.price ? esc(l.price) : '<small>Fiyat için yazın</small>') + '</div><div class="ad-cta">' +
       (l.url ? '<a class="s" href="' + esc(l.url) + '" target="_blank" rel="noopener" aria-label="İlanı sahibinden.com’da gör" title="İlanı sahibinden.com’da gör"><span class="shb">sahibinden.com</span></a>' : "") +
-      '<a class="p" href="' + esc(wa(l)) + '" target="_blank" rel="noopener">WhatsApp’tan sor</a></div></div><span class="ad-sheen"></span></article></li>';
+      '<a class="p" href="' + esc(wa(l)) + '" target="_blank" rel="noopener" aria-label="Bu ilanı WhatsApp’tan sor" title="Bu ilanı WhatsApp’tan sor">WhatsApp</a></div></div><span class="ad-sheen"></span></article></li>';
   }
   function render(first, anim){
     var list = SRC.filter(function(l){ return (cur === "Tümü" || l.cat === cur) && match(l); });
