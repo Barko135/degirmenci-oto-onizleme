@@ -34,9 +34,10 @@
 /* Parça sor alt çubuğu (.fd-bar) görünürken düğme onun üstüne çıkar */
 @media (max-width:900px){
  body.has-bar .wa-float{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
- /* Not: amaç çekmece açıkken düğmeyi gizlemekti, ama yukarıdaki #waf kuralı (id daha güçlü)
-    bunu ezdiği için şu an düğme görünür kalıyor. Davranış değişmesin diye bilerek bırakıldı. */
- body.fd-lock .wa-float{display:none}
+ /* Parça sor çekmecesi açıkken (body.fd-lock) yüzen düğmeyi gizle; çekmecenin kendi WhatsApp düğmesi var.
+    Seçicide #waf olmalı: yukarıdaki "#waf{display:inline-flex}" bir id kuralı ve
+    yalnızca ".wa-float" (sınıf) yazsaydık id daha güçlü olduğu için o kazanırdı (v1.2'ye kadarki hata). */
+ body.fd-lock #waf{display:none}
 }
 /* Telefonda yalnızca yuvarlak ikon: "WhatsApp" yazısı gizlenir */
 @media (max-width:600px){
