@@ -113,3 +113,10 @@
  body.fd-lock{overflow:hidden}   /* çekmece açıkken arkadaki sayfa kaymasın */
 }
 @media (prefers-reduced-motion:reduce){.fd-ask,.fd-bar,.fd-bd{transition:none!important}}
+
+/* Motor kodu sayfalarına linkler (ana sayfada bulucunun altında, motor sayfalarında en altta).
+   tools/motor-sayfalari.js yazar. Küçük, yuvarlak "etiket" görünümünde linkler. */
+.kod-links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:1.2rem 0 0}
+.kod-links span{color:var(--muted);font-size:.85rem;margin-right:.3rem}
+.kod-links a{padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;font-weight:600;color:var(--fg);text-decoration:none;background:var(--paper)}
+.kod-links a:hover{border-color:var(--fg)}

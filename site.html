@@ -62,17 +62,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- Sitenin kendi CSS dosyaları. Sıra önemli: sonra gelen, aynı güçteki kuralı ezer. -->
-<link rel="stylesheet" href="css/temel.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/ust-menu.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/giris.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/ilanlar.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/motor-3d.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/surec.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/parca-sor.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/sss.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/konum.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/alt-bilgi.css?v=7d5ab8e">
-<link rel="stylesheet" href="css/whatsapp.css?v=7d5ab8e">
+<link rel="stylesheet" href="css/temel.css?v=8a7cb98">
+<link rel="stylesheet" href="css/ust-menu.css?v=8a7cb98">
+<link rel="stylesheet" href="css/giris.css?v=8a7cb98">
+<link rel="stylesheet" href="css/ilanlar.css?v=8a7cb98">
+<link rel="stylesheet" href="css/motor-3d.css?v=8a7cb98">
+<link rel="stylesheet" href="css/surec.css?v=8a7cb98">
+<link rel="stylesheet" href="css/parca-sor.css?v=8a7cb98">
+<link rel="stylesheet" href="css/sss.css?v=8a7cb98">
+<link rel="stylesheet" href="css/konum.css?v=8a7cb98">
+<link rel="stylesheet" href="css/alt-bilgi.css?v=8a7cb98">
+<link rel="stylesheet" href="css/whatsapp.css?v=8a7cb98">
 </head>
 <body>
 <!-- ================= ÜST ÇUBUK (css/ust-menu.css, js/menu.js, js/tema.js) ================= -->
@@ -155,6 +155,9 @@
       <ul class="fd-list" id="fdList"></ul>
       <div class="fd-foot"><button type="button" class="btn-ghost" id="fdMore" hidden></button></div>
       <p class="note">Motor kodunuz listede yoksa ya da bilmiyorsanız sorun değil. Şasi numaranızı gönderin, kodu biz bulalım. Model eşleşmeleri genel bilgidir, kesin uyum şasi numarasıyla doğrulanır.</p>
+      <!-- MOTOR-SAYFALARI: tools/motor-sayfalari.js yazar -->
+      <p class="kod-links"><span>İlanı olan motor kodları:</span><a href="motor-m113.html">M113</a><a href="motor-m254.html">M254</a><a href="motor-m264.html">M264</a><a href="motor-m270.html">M270</a><a href="motor-m271.html">M271</a><a href="motor-m274.html">M274</a><a href="motor-m278.html">M278</a><a href="motor-m282.html">M282</a><a href="motor-om642.html">OM642</a><a href="motor-om651.html">OM651</a><a href="motor-om654.html">OM654</a></p>
+      <!-- /MOTOR-SAYFALARI -->
     </div>
     <aside class="fd-ask" id="iletisim" aria-label="Parça sor">
       <button type="button" class="fd-x" id="fdX" aria-label="Paneli kapat"><span aria-hidden="true"></span></button>
@@ -258,27 +261,27 @@
     <p class="ft-copy">© <span id="ftYear">2026</span> Değirmenci Motorlu Araçlar. Tüm hakları saklıdır.</p>
     <p class="ft-credit">Tasarım ve geliştirme: <b>BarkingSoft</b></p>
   </div>
-  <script src="js/telif-yili.js?v=7d5ab8e"></script>
+  <script src="js/telif-yili.js?v=8a7cb98"></script>
 </footer>
 
 <!-- ================= JAVASCRIPT =================
      Sıra önemli: motor-ve-mesaj.js WA_NUMBER'ı tanımlar, sonrakiler kullanır;
      motor-ilanlari.js (veri) ilanlar.js'ten önce gelmeli. -->
-<script src="js/motor-3d.js?v=7d5ab8e"></script>
-<script src="js/motor-ve-mesaj.js?v=7d5ab8e"></script>
-<script src="js/menu.js?v=7d5ab8e"></script>
+<script src="js/motor-3d.js?v=8a7cb98"></script>
+<script src="js/motor-ve-mesaj.js?v=8a7cb98"></script>
+<script src="js/menu.js?v=8a7cb98"></script>
 <div class="fd-bd" id="fdBd" hidden></div>
 <div class="fd-bar" id="fdBar"><div class="fd-bar-t"><small>Seçili motor</small><b id="fdBarT">Henüz seçmediniz</b></div><button type="button" class="btn" id="fdBarB">Parça sor</button></div>
-<script src="js/parca-sor-paneli.js?v=7d5ab8e"></script>
+<script src="js/parca-sor-paneli.js?v=8a7cb98"></script>
 <a class="wa-float" id="waf" href="#" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
-<script src="js/whatsapp-linki.js?v=7d5ab8e"></script>
-<script src="js/acik-kapali.js?v=7d5ab8e"></script>
-<script src="js/motor-ilanlari.js?v=7d5ab8e"></script>
-<script src="js/ilanlar.js?v=7d5ab8e"></script>
-<script src="js/motor-bulucu.js?v=7d5ab8e"></script>
-<script src="js/tema.js?v=7d5ab8e"></script>
-<script src="js/bulucu-sekmeleri.js?v=7d5ab8e"></script>
-<script src="js/parca-sor-secenekler.js?v=7d5ab8e"></script>
-<script src="js/surec.js?v=7d5ab8e"></script>
+<script src="js/whatsapp-linki.js?v=8a7cb98"></script>
+<script src="js/acik-kapali.js?v=8a7cb98"></script>
+<script src="js/motor-ilanlari.js?v=8a7cb98"></script>
+<script src="js/ilanlar.js?v=8a7cb98"></script>
+<script src="js/motor-bulucu.js?v=8a7cb98"></script>
+<script src="js/tema.js?v=8a7cb98"></script>
+<script src="js/bulucu-sekmeleri.js?v=8a7cb98"></script>
+<script src="js/parca-sor-secenekler.js?v=8a7cb98"></script>
+<script src="js/surec.js?v=8a7cb98"></script>
 </body>
 </html>

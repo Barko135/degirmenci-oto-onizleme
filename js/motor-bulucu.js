@@ -26,7 +26,7 @@
     ["M272", "Benzin", "2.5–3.5 L", "V6", "C, E, S, ML, SLK"], ["M273", "Benzin", "4.7–5.5 L", "V8", "S, E, ML, CLS"],
     ["M274", "Benzin", "2.0 L", "4 Sıralı", "C, E, GLC, SLC"], ["M276", "Benzin", "3.0–3.5 L", "V6", "C, E, S, CLS, GLE"],
     ["M278", "Benzin", "4.7 L", "V8", "S, E, CLS, GLE"], ["M256", "Benzin", "3.0 L", "6 Sıralı", "S, E, CLS, GLE"],
-    ["M260", "Benzin", "2.0 L", "4 Sıralı", "A, B, CLA, GLA"], ["M264", "Benzin", "2.0 L", "4 Sıralı", "C, E, GLC"],
+    ["M260", "Benzin", "2.0 L", "4 Sıralı", "A, B, CLA, GLA"], ["M264", "Benzin", "2.0 L", "4 Sıralı", "C, E, GLC"], ["M254", "Benzin", "1.5–2.0 L", "4 Sıralı", "C, E, GLC"],
     ["M282", "Benzin", "1.4 L", "4 Sıralı", "A, B, CLA"], ["M133", "Benzin", "2.0 L", "4 Sıralı", "A 45, CLA 45, GLA 45 AMG"],
     ["M139", "Benzin", "2.0 L", "4 Sıralı", "A 45, CLA 45 AMG"], ["M177", "Benzin", "4.0 L", "V8", "C 63, E 63, G 63, GT AMG"],
     ["M178", "Benzin", "4.0 L", "V8", "AMG GT"]];
