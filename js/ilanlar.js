@@ -54,7 +54,7 @@
   // Promise: "ileride gelecek sonuç". .then(…) sonuç gelince çalışır.
   function loadParts(){
     if (PARTS) return Promise.resolve(PARTS);
-    return fetch("assets/parcalar.json?v=8dfd93d").then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    return fetch("assets/parcalar.json?v=905a79b").then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(a){ PARTS = a.map(expand); return PARTS; });
   }
   // Arama için metni sadeleştir (küçük harf, aksansız, boşluk/nokta/tire yok) ve ilan eşleşiyor mu bak.
